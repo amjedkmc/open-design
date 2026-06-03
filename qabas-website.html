@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>قبس | QABAS — نُضيء فعاليتك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ===== RESET & ROOT ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg-base: #0f0a1a;
+  --bg-mid: #1a0f2e;
+  --orb-purple: #6b21a8;
+  --orb-violet: #7c3aed;
+  --orb-rose: #e11d48;
+  --orb-amber: #f59e0b;
+  --orb-sky: #0ea5e9;
+  --gold: #C8922A;
+  --gold-light: #E8B84B;
+  --glass-white: rgba(255,255,255,0.06);
+  --glass-white2: rgba(255,255,255,0.03);
+  --border-glass: rgba(255,255,255,0.12);
+  --text-primary: #f8f4ff;
+  --text-muted: rgba(248,244,255,0.5);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* ===== AURORA BACKGROUND ===== */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 20%, rgba(107,33,168,0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 75%, rgba(225,29,72,0.40) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 50% 0%, rgba(124,58,237,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(14,165,233,0.20) 0%, transparent 50%),
+    radial-gradient(ellipse 30% 30% at 20% 80%, rgba(245,158,11,0.15) 0%, transparent 50%),
+    linear-gradient(160deg, #0f0a1a 0%, #1a0f2e 50%, #0f0a1a 100%);
+  pointer-events: none;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ===== ORBS ===== */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+.orb-purple {
+  width: 600px; height: 600px;
+  top: -100px; left: -100px;
+  background: rgba(107,33,168,0.5);
+  animation: float1 28s ease-in-out infinite;
+}
+.orb-rose {
+  width: 500px; height: 500px;
+  bottom: -80px; right: -80px;
+  background: rgba(225,29,72,0.4);
+  animation: float2 24s ease-in-out infinite;
+}
+.orb-violet {
+  width: 400px; height: 400px;
+  top: 40%; left: 40%;
+  transform: translate(-50%, -50%);
+  background: rgba(124,58,237,0.3);
+  animation: float3 20s ease-in-out infinite;
+}
+.orb-amber {
+  width: 300px; height: 300px;
+  top: 30%; right: 10%;
+  background: rgba(245,158,11,0.2);
+  animation: float4 32s ease-in-out infinite;
+}
+.orb-sky {
+  width: 350px; height: 350px;
+  top: 5%; right: 20%;
+  background: rgba(14,165,233,0.2);
+  animation: float5 26s ease-in-out infinite;
+}
+.orb-deepred {
+  width: 280px; height: 280px;
+  bottom: 10%; left: 15%;
+  background: rgba(180,20,40,0.25);
+  animation: float6 22s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%   { transform: translate(0,0) scale(1); }
+  33%  { transform: translate(60px,-40px) scale(1.08); }
+  66%  { transform: translate(-30px,50px) scale(0.96); }
+  100% { transform: translate(0,0) scale(1); }
+}
+@keyframes float2 {
+  0%   { transform: translate(0,0) scale(1); }
+  40%  { transform: translate(-50px,30px) scale(1.06); }
+  80%  { transform: translate(40px,-20px) scale(0.94); }
+  100% { transform: translate(0,0) scale(1); }
+}
+@keyframes float3 {
+  0%   { transform: translate(-50%,-50%) scale(1); }
+  50%  { transform: translate(calc(-50% + 40px), calc(-50% - 30px)) scale(1.08); }
+  100% { transform: translate(-50%,-50%) scale(1); }
+}
+@keyframes float4 {
+  0%   { transform: translate(0,0) scale(1); }
+  50%  { transform: translate(-30px,40px) scale(1.1); }
+  100% { transform: translate(0,0) scale(1); }
+}
+@keyframes float5 {
+  0%   { transform: translate(0,0) scale(1); }
+  45%  { transform: translate(35px,-25px) scale(1.05); }
+  100% { transform: translate(0,0) scale(1); }
+}
+@keyframes float6 {
+  0%   { transform: translate(0,0) scale(1); }
+  50%  { transform: translate(40px,-35px) scale(1.07); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+/* ===== CURSOR GLOW ===== */
+#cursor-glow {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(circle, rgba(200,146,42,0.12) 0%, transparent 70%);
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+}
+
+/* ===== GLASS UTILITIES ===== */
+.glass-l1 {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(40px) saturate(1.6) brightness(1.1);
+  -webkit-backdrop-filter: blur(40px) saturate(1.6) brightness(1.1);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    0 32px 80px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    inset 0 -1px 0 rgba(255,255,255,0.04);
+}
+.glass-l2 {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.glass-l3 {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ===== GRADIENTS ===== */
+.gold-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gold-bg {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+}
+.green-gradient { background: linear-gradient(135deg, #16a34a 0%, #4ade80 100%); }
+.whatsapp-gradient { background: linear-gradient(135deg, #075e54 0%, #25d366 100%); }
+
+/* ===== CONTENT WRAPPER ===== */
+#app-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+
+/* ===== NAVIGATION ===== */
+.nav-wrap {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 1100px;
+  z-index: 1000;
+  border-radius: 20px;
+  padding: 3px;
+  transition: all 0.4s ease;
+}
+.nav-wrap.scrolled {
+  backdrop-filter: blur(50px) saturate(1.8) brightness(1.1);
+  -webkit-backdrop-filter: blur(50px) saturate(1.8) brightness(1.1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-radius: 17px;
+}
+.nav-logo {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  cursor: pointer;
+}
+.nav-links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: rgba(248,244,255,0.6);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+  position: relative;
+  cursor: pointer;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: #fff;
+}
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 2px;
+}
+.nav-cta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f0a1a;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ===== PAGES ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== SECTIONS ===== */
+.section { padding: 120px 20px 60px; max-width: 1100px; margin: 0 auto; }
+.section-first { padding-top: 140px; }
+
+/* ===== HOME PAGE ===== */
+
+/* Hero */
+.hero { padding: 160px 20px 80px; max-width: 1100px; margin: 0 auto; text-align: center; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  color: rgba(248,244,255,0.85);
+  margin-bottom: 32px;
+}
+.badge-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80, 0 0 16px rgba(74,222,128,0.5);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 8px #4ade80, 0 0 16px rgba(74,222,128,0.5); }
+  50% { box-shadow: 0 0 12px #4ade80, 0 0 28px rgba(74,222,128,0.6); }
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(64px, 10vw, 96px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.hero-headline span { display: block; }
+.hero-subline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.hero-body {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(248,244,255,0.7);
+  max-width: 580px;
+  margin: 0 auto 48px;
+}
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-gold {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 32px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: #0f0a1a;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(200,146,42,0.4); }
+
+.btn-ghost {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  padding: 14px 32px;
+  border-radius: 14px;
+  background: transparent;
+  color: rgba(248,244,255,0.8);
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: #fff; background: rgba(255,255,255,0.05); }
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+.stat-card {
+  padding: 32px 24px;
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  cursor: default;
+}
+.stat-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.stat-inner {
+  padding: 20px 16px;
+  border-radius: 14px;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Marquee */
+.marquee-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+.marquee-container {
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 20px 0;
+  position: relative;
+}
+.marquee-container::before,
+.marquee-container::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 80px;
+  z-index: 2;
+}
+.marquee-container::before { right: 0; background: linear-gradient(to left, rgba(15,10,26,0.8), transparent); }
+.marquee-container::after { left: 0; background: linear-gradient(to right, rgba(15,10,26,0.8), transparent); }
+
+.marquee-track {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  color: rgba(248,244,255,0.6);
+  white-space: nowrap;
+  padding: 8px 20px;
+  border-radius: 50px;
+}
+.marquee-sep { color: var(--gold); opacity: 0.6; }
+
+/* About Section */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.about-img-wrap {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.about-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.08);
+  transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+.about-img-wrap:hover .about-img { transform: scale(1.0); }
+
+.about-img-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 24px;
+  border-radius: 0 0 20px 20px;
+}
+.about-mini-stats {
+  padding: 16px;
+  border-radius: 12px;
+}
+.about-mini-row {
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+}
+.about-mini-item { text-align: center; }
+.about-mini-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.about-mini-lbl { font-size: 11px; color: var(--text-muted); }
+
+.about-features { display: flex; flex-direction: column; gap: 16px; }
+.about-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.about-feature-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.feature-icon { font-size: 24px; flex-shrink: 0; }
+.feature-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.feature-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+/* ===== SERVICES PAGE ===== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.service-card {
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.service-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.service-img-wrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+.service-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);
+  display: block;
+}
+.service-card:hover .service-img { transform: scale(1.0); }
+.service-img-grad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(15,10,26,0.92) 100%);
+}
+.service-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: rgba(248,244,255,0.9);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.service-body {
+  padding: 24px;
+  border-radius: 0 0 20px 20px;
+}
+.service-emoji { font-size: 28px; margin-bottom: 12px; display: block; }
+.service-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+.service-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+/* ===== CLIENTS PAGE ===== */
+.clients-achievement {
+  border-radius: 28px;
+  padding: 3px;
+  margin-bottom: 60px;
+}
+.clients-achievement-inner {
+  padding: 48px 32px;
+  border-radius: 24px;
+}
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.achievement-item {}
+.achievement-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.achievement-label { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 60px;
+}
+.client-card {
+  padding: 3px;
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.client-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+.client-card-inner {
+  padding: 28px 20px;
+  border-radius: 17px;
+  text-align: center;
+}
+.client-emoji { font-size: 36px; margin-bottom: 12px; display: block; }
+.client-name { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.client-sector { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+.client-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  color: rgba(248,244,255,0.7);
+}
+
+.clients-cta {
+  border-radius: 28px;
+  padding: 3px;
+  background: linear-gradient(135deg, rgba(107,33,168,0.3), rgba(225,29,72,0.2));
+}
+.clients-cta-inner {
+  padding: 48px 32px;
+  border-radius: 24px;
+  text-align: center;
+}
+.clients-cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.clients-cta-sub { color: var(--text-muted); margin-bottom: 28px; }
+
+/* ===== CONTACT PAGE ===== */
+.contact-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px 60px;
+}
+.contact-card {
+  width: 100%;
+  max-width: 680px;
+  border-radius: 32px;
+  padding: 3px;
+}
+.contact-card-inner {
+  padding: 56px 48px;
+  border-radius: 28px;
+  text-align: center;
+}
+.contact-symbol {
+  font-size: 56px;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  margin-bottom: 20px;
+  line-height: 1;
+}
+.contact-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 13px;
+  color: rgba(248,244,255,0.7);
+  margin-bottom: 24px;
+  font-family: 'DM Sans', sans-serif;
+}
+.contact-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.contact-sub { color: var(--text-muted); margin-bottom: 40px; font-size: 15px; line-height: 1.7; }
+
+.contact-actions { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 24px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+.contact-btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+.btn-whatsapp { background: linear-gradient(135deg, #075e54 0%, #25d366 100%); color: #fff; }
+.btn-call { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); color: #0f0a1a; }
+.btn-email {
+  color: rgba(248,244,255,0.85);
+}
+.btn-icon { font-size: 22px; }
+
+.contact-info-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.info-pill {
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+.info-pill strong { display: block; color: rgba(248,244,255,0.8); font-size: 12px; margin-bottom: 4px; font-family: 'DM Sans', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  text-align: center;
+  padding: 140px 20px 60px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.page-header-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: rgba(248,244,255,0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.page-header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.page-header-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 60px;
+  position: relative;
+  z-index: 2;
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.footer-links a:hover { color: rgba(248,244,255,0.8); }
+.footer-copy { font-size: 13px; color: var(--text-muted); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+    transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr; }
+  .achievement-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .clients-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .achievement-grid { grid-template-columns: 1fr 1fr; }
+  .contact-card-inner { padding: 36px 24px; }
+  .contact-info-row { grid-template-columns: 1fr; }
+  .hero-headline { font-size: clamp(44px, 14vw, 72px); }
+}
+
+/* ===== MICRO LABEL ===== */
+.micro-label {
+  font-family: 'DM Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  color: rgba(248,244,255,0.45);
+}
+
+/* Section title */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.section-sub { color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 48px; }
+</style>
+</head>
+<body>
+
+<!-- Aurora background -->
+<div class="aurora-bg"></div>
+<div class="noise-overlay"></div>
+<div class="orb orb-purple"></div>
+<div class="orb orb-rose"></div>
+<div class="orb orb-violet"></div>
+<div class="orb orb-amber"></div>
+<div class="orb orb-sky"></div>
+<div class="orb orb-deepred"></div>
+<div id="cursor-glow"></div>
+
+<!-- NAV -->
+<nav class="nav-wrap glass-l1" id="mainNav">
+  <div class="nav-inner glass-l2">
+    <span class="nav-logo" onclick="showPage('home')">QABAS</span>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">الرئيسية</a></li>
+      <li><a onclick="showPage('services')" id="nav-services">الخدمات</a></li>
+      <li><a onclick="showPage('clients')" id="nav-clients">عملاؤنا</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact">تواصل معنا</a></li>
+    </ul>
+    <a href="https://wa.me/966500775887" class="nav-cta" target="_blank" rel="noopener">تواصل معنا</a>
+  </div>
+</nav>
+
+<!-- APP CONTENT -->
+<div id="app-content">
+
+  <!-- ===== HOME PAGE ===== -->
+  <div class="page active" id="page-home">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge glass-l3 reveal">
+        <span class="badge-dot"></span>
+        متاحون لفعاليتك القادمة
+      </div>
+      <h1 class="hero-headline reveal" style="transition-delay:0.08s">
+        <span class="gold-gradient">نُضيء</span>
+        <span>فعاليتك</span>
+      </h1>
+      <p class="hero-subline reveal" style="transition-delay:0.16s">Where Vision Meets Excellence</p>
+      <p class="hero-body reveal" style="transition-delay:0.24s">
+        مؤسسة قبس — خبرة تتجاوز 9 سنوات وأكثر من 100 مشروع ناجح في تنظيم المعارض والمؤتمرات والفعاليات الكبرى
+      </p>
+      <div class="hero-cta-row reveal" style="transition-delay:0.32s">
+        <a href="https://wa.me/966500775887" class="btn-gold" target="_blank" rel="noopener">ابدأ فعاليتك الآن ←</a>
+        <button class="btn-ghost" onclick="showPage('services')">اكتشف خدماتنا</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card glass-l1 reveal" style="transition-delay:0.04s">
+        <div class="stat-inner glass-l2">
+          <span class="stat-num" data-target="9" data-prefix="+">0</span>
+          <span class="stat-label">سنوات خبرة متراكمة</span>
+        </div>
+      </div>
+      <div class="stat-card glass-l1 reveal" style="transition-delay:0.12s">
+        <div class="stat-inner glass-l2">
+          <span class="stat-num" data-target="100" data-prefix="+">0</span>
+          <span class="stat-label">مشروع منجز بنجاح</span>
+        </div>
+      </div>
+      <div class="stat-card glass-l1 reveal" style="transition-delay:0.20s">
+        <div class="stat-inner glass-l2">
+          <span class="stat-num" data-target="6">0</span>
+          <span class="stat-label">مواقع متزامنة</span>
+        </div>
+      </div>
+      <div class="stat-card glass-l1 reveal" style="transition-delay:0.28s">
+        <div class="stat-inner glass-l2">
+          <span class="stat-num" data-target="300" data-prefix="+">0</span>
+          <span class="stat-label">فرد في الفريق</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="marquee-wrap reveal">
+      <div class="marquee-container glass-l1">
+        <div class="marquee-track">
+          <span class="marquee-item">معارض تجارية</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">مؤتمرات دولية</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">احتفالات وطنية</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">إضاءة احترافية</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">صوتيات متطورة</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">مسارح كبرى</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">بوثات معارض</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">إدارة حشود</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">ابتكار أفكار</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">معارض فنية وثقافية</span><span class="marquee-sep">·</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="marquee-item">معارض تجارية</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">مؤتمرات دولية</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">احتفالات وطنية</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">إضاءة احترافية</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">صوتيات متطورة</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">مسارح كبرى</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">بوثات معارض</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">إدارة حشود</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">ابتكار أفكار</span><span class="marquee-sep">·</span>
+          <span class="marquee-item">معارض فنية وثقافية</span><span class="marquee-sep">·</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="section">
+      <div class="about-grid">
+        <!-- Image -->
+        <div class="about-img-wrap glass-l1 reveal" style="transition-delay:0.04s">
+          <img
+            class="about-img"
+            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=85"
+            alt="event"
+          />
+          <div class="about-img-overlay glass-l1">
+            <div class="about-mini-stats glass-l2">
+              <div class="about-mini-row">
+                <div class="about-mini-item">
+                  <div class="about-mini-num">+9</div>
+                  <div class="about-mini-lbl">سنوات</div>
+                </div>
+                <div class="about-mini-item">
+                  <div class="about-mini-num">+100</div>
+                  <div class="about-mini-lbl">مشروع</div>
+                </div>
+                <div class="about-mini-item">
+                  <div class="about-mini-num">+300</div>
+                  <div class="about-mini-lbl">متخصص</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="about-features">
+          <div class="reveal" style="transition-delay:0.04s">
+            <p class="micro-label" style="margin-bottom:8px">من نحن</p>
+            <h2 class="section-title">نُجسّد رؤيتك<br /><span class="gold-gradient">بفعالية استثنائية</span></h2>
+            <p class="section-sub">نحن فريق متكامل من المحترفين نُديم شغفنا بصناعة التجارب وإنجاح الفعاليات الكبرى.</p>
+          </div>
+          <div class="about-feature-item glass-l2 reveal" style="transition-delay:0.12s">
+            <span class="feature-icon">⚡</span>
+            <div>
+              <div class="feature-title">إدارة 6 مواقع في آنٍ واحد</div>
+              <div class="feature-desc">قدرة استثنائية على تنسيق وإدارة فعاليات متعددة في وقت واحد بدقة عالية.</div>
+            </div>
+          </div>
+          <div class="about-feature-item glass-l2 reveal" style="transition-delay:0.20s">
+            <span class="feature-icon">👥</span>
+            <div>
+              <div class="feature-title">فريق من 300+ متخصص</div>
+              <div class="feature-desc">كوادر بشرية متخصصة تغطي كل جوانب الفعالية من التخطيط إلى التنفيذ.</div>
+            </div>
+          </div>
+          <div class="about-feature-item glass-l2 reveal" style="transition-delay:0.28s">
+            <span class="feature-icon">🏆</span>
+            <div>
+              <div class="feature-title">أكثر من 100 مشروع</div>
+              <div class="feature-desc">نفخر بما قدمناه ونطمح لأضعاف ذلك من إنجازات ترسّخ مكانتنا الرائدة.</div>
+            </div>
+          </div>
+          <div class="about-feature-item glass-l2 reveal" style="transition-delay:0.36s">
+            <span class="feature-icon">🎯</span>
+            <div>
+              <div class="feature-title">الالتزام بالمعايير العالمية</div>
+              <div class="feature-desc">نلتزم بأعلى معايير الجودة في كل تفصيل، لأن فعاليتك تستحق الأفضل.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-logo">QABAS</span>
+        <div class="footer-links">
+          <a onclick="showPage('home')">الرئيسية</a>
+          <a onclick="showPage('services')">الخدمات</a>
+          <a onclick="showPage('clients')">عملاؤنا</a>
+          <a onclick="showPage('contact')">تواصل معنا</a>
+        </div>
+        <span class="footer-copy">© 2025 مؤسسة قبس — جميع الحقوق محفوظة</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== SERVICES PAGE ===== -->
+  <div class="page" id="page-services">
+    <div class="page-header">
+      <span class="page-header-badge glass-l3 micro-label">خدماتنا</span>
+      <h1 class="page-header-title reveal">
+        حلول <span class="gold-gradient">متكاملة</span><br />لكل فعالية
+      </h1>
+      <p class="page-header-sub reveal" style="transition-delay:0.08s">
+        من الصوتيات والإضاءة إلى إدارة الحشود والابتكار الإبداعي — نُقدّم كل ما تحتاجه فعاليتك تحت سقف واحد.
+      </p>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <div class="services-grid">
+
+        <div class="service-card glass-l1 reveal" style="transition-delay:0.04s">
+          <div class="service-img-wrap">
+            <img class="service-img" src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=700&q=85" alt="شاشات وصوتيات" />
+            <div class="service-img-grad"></div>
+            <span class="service-tag glass-l3">تقنيات</span>
+          </div>
+          <div class="service-body glass-l2">
+            <span class="service-emoji">🎛️</span>
+            <h3 class="service-title">شاشات · صوتيات · إضاءة</h3>
+            <p class="service-desc">أنظمة صوت وإضاءة وشاشات عرض متطورة تُحول أي مكان إلى تجربة بصرية وسمعية استثنائية.</p>
+          </div>
+        </div>
+
+        <div class="service-card glass-l1 reveal" style="transition-delay:0.12s">
+          <div class="service-img-wrap">
+            <img class="service-img" src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=700&q=85" alt="مسارح وبوثات" />
+            <div class="service-img-grad"></div>
+            <span class="service-tag glass-l3">إنتاج</span>
+          </div>
+          <div class="service-body glass-l2">
+            <span class="service-emoji">🎭</span>
+            <h3 class="service-title">تجهيز المسارح والبوثات</h3>
+            <p class="service-desc">تصميم وتجهيز المسارح الكبرى وبوثات المعارض بأعلى معايير الاحتراف والإبداع.</p>
+          </div>
+        </div>
+
+        <div class="service-card glass-l1 reveal" style="transition-delay:0.20s">
+          <div class="service-img-wrap">
+            <img class="service-img" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700&q=85" alt="إدارة الحشود" />
+            <div class="service-img-grad"></div>
+            <span class="service-tag glass-l3">إدارة</span>
+          </div>
+          <div class="service-body glass-l2">
+            <span class="service-emoji">👥</span>
+            <h3 class="service-title">إدارة الحشود</h3>
+            <p class="service-desc">منظومة متكاملة لإدارة الحشود بأمان واحترافية عالية في الفعاليات الكبرى والمعارض.</p>
+          </div>
+        </div>
+
+        <div class="service-card glass-l1 reveal" style="transition-delay:0.04s">
+          <div class="service-img-wrap">
+            <img class="service-img" src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=700&q=85" alt="احتفالات" />
+            <div class="service-img-grad"></div>
+            <span class="service-tag glass-l3">احتفالات</span>
+          </div>
+          <div class="service-body glass-l2">
+            <span class="service-emoji">🎊</span>
+            <h3 class="service-title">إقامة الاحتفالات الكبرى</h3>
+            <p class="service-desc">تنظيم وإدارة الاحتفالات الوطنية والمؤسسية الكبرى بأعلى مستويات الإتقان والإبداع.</p>
+          </div>
+        </div>
+
+        <div class="service-card glass-l1 reveal" style="transition-delay:0.12s">
+          <div class="service-img-wrap">
+            <img class="service-img" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=85" alt="ابتكار الأفكار" />
+            <div class="service-img-grad"></div>
+            <span class="service-tag glass-l3">إبداع</span>
+          </div>
+          <div class="service-body glass-l2">
+            <span class="service-emoji">💡</span>
+            <h3 class="service-title">ابتكار الأفكار والحلول</h3>
+            <p class="service-desc">فريق إبداعي متخصص يُقدّم أفكاراً ومفاهيم مبتكرة تجعل فعاليتك فريدة ولا تُنسى.</p>
+          </div>
+        </div>
+
+        <div class="service-card glass-l1 reveal" style="transition-delay:0.20s">
+          <div class="service-img-wrap">
+            <img class="service-img" src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=700&q=85" alt="معارض" />
+            <div class="service-img-grad"></div>
+            <span class="service-tag glass-l3">معارض</span>
+          </div>
+          <div class="service-body glass-l2">
+            <span class="service-emoji">🏛️</span>
+            <h3 class="service-title">المعارض التجارية والثقافية</h3>
+            <p class="service-desc">تنظيم معارض تجارية وثقافية متكاملة تُعزز العلامات التجارية وتُوسّع شبكة الشراكات.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-logo">QABAS</span>
+        <div class="footer-links">
+          <a onclick="showPage('home')">الرئيسية</a>
+          <a onclick="showPage('services')">الخدمات</a>
+          <a onclick="showPage('clients')">عملاؤنا</a>
+          <a onclick="showPage('contact')">تواصل معنا</a>
+        </div>
+        <span class="footer-copy">© 2025 مؤسسة قبس — جميع الحقوق محفوظة</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== CLIENTS PAGE ===== -->
+  <div class="page" id="page-clients">
+    <div class="page-header">
+      <span class="page-header-badge glass-l3 micro-label">عملاؤنا</span>
+      <h1 class="page-header-title reveal">
+        شركاء <span class="gold-gradient">النجاح</span>
+      </h1>
+      <p class="page-header-sub reveal" style="transition-delay:0.08s">
+        ثقة كبرى الجهات الحكومية والخاصة تُؤكد ريادتنا في صناعة الفعاليات.
+      </p>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <!-- Achievement Banner -->
+      <div class="clients-achievement glass-l1 reveal">
+        <div class="clients-achievement-inner glass-l2">
+          <div class="achievement-grid">
+            <div class="achievement-item">
+              <span class="achievement-num" data-target="100" data-prefix="+">0</span>
+              <span class="achievement-label">مشروع منجز<br />نفخر بما قدمناه</span>
+            </div>
+            <div class="achievement-item">
+              <span class="achievement-num" data-target="9" data-prefix="+">0</span>
+              <span class="achievement-label">سنوات من التميز<br />المتراكم</span>
+            </div>
+            <div class="achievement-item">
+              <span class="achievement-num" data-target="6">0</span>
+              <span class="achievement-label">مواقع متزامنة<br />في الفعالية</span>
+            </div>
+            <div class="achievement-item">
+              <span class="achievement-num" style="-webkit-text-fill-color:transparent;background:linear-gradient(135deg,#C8922A,#E8B84B);-webkit-background-clip:text;background-clip:text;font-family:'Playfair Display',serif;font-size:52px;font-weight:800;display:block;line-height:1;margin-bottom:8px">∞</span>
+              <span class="achievement-label">نطمح لأضعاف<br />ذلك</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clients Grid -->
+      <div class="clients-grid">
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.04s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">🏛️</span>
+            <div class="client-name">وزارة الثقافة</div>
+            <div class="client-sector">حكومي</div>
+            <span class="client-tag glass-l3">معارض ثقافية</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.08s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">🎯</span>
+            <div class="client-name">هيئة الاستثمار</div>
+            <div class="client-sector">حكومي</div>
+            <span class="client-tag glass-l3">مؤتمرات</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.12s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">🌟</span>
+            <div class="client-name">وزارة التجارة</div>
+            <div class="client-sector">حكومي</div>
+            <span class="client-tag glass-l3">معارض تجارية</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.16s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">🏙️</span>
+            <div class="client-name">أمانة المنطقة</div>
+            <div class="client-sector">حكومي</div>
+            <span class="client-tag glass-l3">احتفالات وطنية</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.20s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">🏢</span>
+            <div class="client-name">أرامكو السعودية</div>
+            <div class="client-sector">خاص</div>
+            <span class="client-tag glass-l3">فعاليات شركات</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.04s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">📺</span>
+            <div class="client-name">مجموعة MBC</div>
+            <div class="client-sector">إعلام</div>
+            <span class="client-tag glass-l3">حفلات ومهرجانات</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.08s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">🔬</span>
+            <div class="client-name">كاوست</div>
+            <div class="client-sector">تعليم</div>
+            <span class="client-tag glass-l3">مؤتمرات علمية</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.12s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">🏗️</span>
+            <div class="client-name">شركة نيوم</div>
+            <div class="client-sector">تطوير</div>
+            <span class="client-tag glass-l3">إطلاق مشاريع</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.16s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">⚽</span>
+            <div class="client-name">الاتحاد السعودي للرياضة</div>
+            <div class="client-sector">رياضة</div>
+            <span class="client-tag glass-l3">فعاليات رياضية</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.20s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">🎨</span>
+            <div class="client-name">نادي العلا الثقافي</div>
+            <div class="client-sector">ثقافة</div>
+            <span class="client-tag glass-l3">معارض فنية</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.04s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">🏨</span>
+            <div class="client-name">فنادق ماريوت</div>
+            <div class="client-sector">ضيافة</div>
+            <span class="client-tag glass-l3">مؤتمرات فندقية</span>
+          </div>
+        </div>
+
+        <div class="client-card glass-l1 reveal" style="transition-delay:0.08s">
+          <div class="client-card-inner glass-l2">
+            <span class="client-emoji">📱</span>
+            <div class="client-name">STC</div>
+            <div class="client-sector">اتصالات</div>
+            <span class="client-tag glass-l3">إطلاق منتجات</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="clients-cta reveal">
+        <div class="clients-cta-inner glass-l1">
+          <h3 class="clients-cta-title">انضم لقائمة عملائنا المميزين</h3>
+          <p class="clients-cta-sub">نحن جاهزون لإنجاح فعاليتك القادمة وإضافتها إلى سجل إنجازاتنا المتميزة</p>
+          <a href="https://wa.me/966500775887" class="btn-gold" target="_blank" rel="noopener">تواصل معنا الآن ←</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-logo">QABAS</span>
+        <div class="footer-links">
+          <a onclick="showPage('home')">الرئيسية</a>
+          <a onclick="showPage('services')">الخدمات</a>
+          <a onclick="showPage('clients')">عملاؤنا</a>
+          <a onclick="showPage('contact')">تواصل معنا</a>
+        </div>
+        <span class="footer-copy">© 2025 مؤسسة قبس — جميع الحقوق محفوظة</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== CONTACT PAGE ===== -->
+  <div class="page" id="page-contact">
+    <div class="contact-wrap">
+      <div class="contact-card glass-l1 reveal">
+        <div class="contact-card-inner glass-l2">
+          <span class="contact-symbol">✦</span>
+          <span class="contact-badge glass-l3">تواصل معنا</span>
+          <h2 class="contact-title">هل لديك فعالية قادمة؟</h2>
+          <p class="contact-sub">
+            نحن هنا لنُحوّل رؤيتك إلى تجربة استثنائية لا تُنسى.<br />
+            تواصل معنا الآن ودعنا نبدأ رحلة الإبداع معك.
+          </p>
+
+          <div class="contact-actions">
+            <a href="https://wa.me/966500775887" class="contact-btn btn-whatsapp" target="_blank" rel="noopener">
+              <span class="btn-icon">💬</span>
+              تواصل عبر واتساب
+            </a>
+            <a href="tel:+966500775887" class="contact-btn btn-call">
+              <span class="btn-icon">📞</span>
+              +966 500 775 887
+            </a>
+            <a href="mailto:info@qabas.sa" class="contact-btn btn-email glass-l2">
+              <span class="btn-icon">✉️</span>
+              info@qabas.sa
+            </a>
+          </div>
+
+          <div class="contact-info-row">
+            <div class="info-pill glass-l3">
+              <strong>الموقع</strong>
+              المملكة العربية السعودية
+            </div>
+            <div class="info-pill glass-l3">
+              <strong>أوقات العمل</strong>
+              الأحد – الخميس · 8ص – 5م
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-logo">QABAS</span>
+        <div class="footer-links">
+          <a onclick="showPage('home')">الرئيسية</a>
+          <a onclick="showPage('services')">الخدمات</a>
+          <a onclick="showPage('clients')">عملاؤنا</a>
+          <a onclick="showPage('contact')">تواصل معنا</a>
+        </div>
+        <span class="footer-copy">© 2025 مؤسسة قبس — جميع الحقوق محفوظة</span>
+      </div>
+    </footer>
+  </div>
+
+</div><!-- /app-content -->
+
+<script>
+// ===== SPA NAVIGATION =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  const navLink = document.getElementById('nav-' + id);
+  if (navLink) navLink.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  // Re-observe reveals on the new page
+  observeReveals();
+  // Re-observe counters on the new page
+  observeCounters();
+}
+
+// Prevent default on all hash links
+document.querySelectorAll('a[href="#"]').forEach(a => {
+  a.addEventListener('click', e => e.preventDefault());
+});
+
+// ===== SCROLL REVEAL =====
+let revealObserver;
+function observeReveals() {
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.page.active .reveal').forEach(el => {
+    // Force re-trigger by removing visible first
+    el.classList.remove('visible');
+    revealObserver.observe(el);
+  });
+}
+
+// ===== NUMBER COUNTER =====
+let counterObserver;
+function observeCounters() {
+  if (counterObserver) counterObserver.disconnect();
+  counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const prefix = el.dataset.prefix || '';
+        animateCounter(el, 0, target, 1800, prefix);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.page.active [data-target]').forEach(el => {
+    counterObserver.observe(el);
+  });
+}
+
+function animateCounter(el, start, end, duration, prefix) {
+  const startTime = performance.now();
+  function update(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 4); // ease out quart
+    const current = Math.round(start + (end - start) * ease);
+    el.textContent = prefix + current;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// ===== NAV SCROLL =====
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+}, { passive: true });
+
+// ===== CURSOR GLOW =====
+const glow = document.getElementById('cursor-glow');
+let mouseX = -999, mouseY = -999;
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  glow.style.left = mouseX + 'px';
+  glow.style.top = mouseY + 'px';
+}, { passive: true });
+
+// ===== INIT =====
+// Small delay so fonts load before reveal triggers
+setTimeout(() => {
+  observeReveals();
+  observeCounters();
+}, 100);
+</script>
+</body>
+</html>
